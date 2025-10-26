@@ -1,0 +1,509 @@
+
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>GearHead Parts — Quality Car Parts & Accessories</title>
+  <meta name="description" content="GearHead Parts — reliable, quality car parts and accessories. Fast shipping, easy returns. Browse brakes, filters, belts, lights and more." />
+  <meta name="author" content="GearHead Parts" />
+  <link rel="icon" href="data:;base64,iVBORw0KGgo=">
+
+  <!-- Simple reset + base styles -->
+  <style>
+    :root{
+      --accent:#1f6feb;
+      --bg:#f6f7fb;
+      --card:#ffffff;
+      --muted:#6b7280;
+      --radius:10px;
+      --max-width:1100px;
+      --gap:18px;
+      font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;
+      background:linear-gradient(180deg, var(--bg), #f0f2f8);
+      color:#0f1724;
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+      padding:28px;
+      display:flex;
+      justify-content:center;
+      align-items:flex-start;
+    }
+    .site{
+      width:100%;
+      max-width:var(--max-width);
+      margin:0 auto;
+    }
+
+    /* Header */
+    header{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:16px;
+      margin-bottom:22px;
+    }
+    .brand{
+      display:flex;
+      align-items:center;
+      gap:12px;
+      text-decoration:none;
+      color:inherit;
+    }
+    .logo{
+      width:48px;
+      height:48px;
+      background:linear-gradient(135deg,var(--accent),#0ea5a3);
+      border-radius:10px;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      color:white;
+      font-weight:700;
+      font-size:18px;
+      box-shadow:0 6px 18px rgba(14,26,52,0.08);
+    }
+    nav a{ margin-left:14px; color:var(--muted); text-decoration:none; font-weight:600;}
+    nav a:hover{ color:var(--accent) }
+
+    /* Hero */
+    .hero{
+      background:var(--card);
+      border-radius:var(--radius);
+      padding:22px;
+      display:flex;
+      gap:20px;
+      align-items:center;
+      margin-bottom:20px;
+      box-shadow:0 6px 20px rgba(11,22,50,0.05);
+    }
+    .hero-left{flex:1}
+    .hero h1{margin:0 0 8px 0; font-size:22px}
+    .hero p{margin:0 0 12px 0; color:var(--muted)}
+    .cta{background:var(--accent); color:white; padding:10px 14px; border-radius:8px; text-decoration:none; font-weight:700}
+    .hero-right img{ width:140px; height:auto; border-radius:8px; }
+
+    /* Layout */
+    .grid{
+      display:grid;
+      grid-template-columns: 1fr 340px;
+      gap:var(--gap);
+    }
+    @media (max-width:880px){ .grid{ grid-template-columns:1fr } }
+
+    /* Product area */
+    .products{
+      display:grid;
+      grid-template-columns: repeat(auto-fill, minmax(200px,1fr));
+      gap:16px;
+    }
+    .card{
+      background:var(--card);
+      border-radius:12px;
+      padding:12px;
+      box-shadow:0 6px 16px rgba(13,24,40,0.04);
+      display:flex;
+      flex-direction:column;
+      gap:10px;
+    }
+    .card img{ width:100%; height:140px; object-fit:cover; border-radius:8px; }
+    .card h3{ margin:0; font-size:16px }
+    .price{ font-weight:800; color:var(--accent) }
+    .muted{ color:var(--muted); font-size:13px }
+
+    /* Sidebar / Cart */
+    .sidebar{
+      position:sticky;
+      top:28px;
+      height:fit-content;
+      background:var(--card);
+      padding:14px;
+      border-radius:12px;
+      box-shadow:0 6px 18px rgba(11,22,50,0.05);
+    }
+    .cart-item{ display:flex; gap:10px; align-items:center; margin-bottom:10px; }
+    .cart-item img{ width:48px; height:48px; object-fit:cover; border-radius:6px }
+    .qty{ font-weight:700 }
+
+    button.btn{
+      background:var(--accent);
+      border:none;
+      color:white;
+      padding:10px 12px;
+      border-radius:8px;
+      cursor:pointer;
+      font-weight:700;
+      width:100%;
+    }
+    button.secondary{ background:#eef2ff; color:var(--accent); font-weight:700; border:1px solid rgba(31,111,235,0.08);}
+
+    footer{ margin-top:20px; text-align:center; color:var(--muted); font-size:13px }
+
+    /* small helpers */
+    .flex{display:flex; align-items:center; gap:10px}
+    .small{ font-size:13px; color:var(--muted) }
+    .center{ text-align:center }
+
+    /* product modal */
+    .modal{
+      position:fixed; inset:0; display:none; align-items:center; justify-content:center;
+      background:rgba(6,12,25,0.45);
+    }
+    .modal.open{ display:flex }
+    .modal-card{
+      width:92%; max-width:900px; background:var(--card); padding:18px; border-radius:12px; display:flex; gap:18px;
+    }
+    .modal-card img{ width:48%; height:auto; border-radius:8px; object-fit:cover }
+    .modal-right{ flex:1 }
+    .close{ background:none; border:none; font-weight:700; font-size:18px; cursor:pointer; color:var(--muted) }
+  </style>
+</head>
+<body>
+  <div class="site" role="main">
+    <header>
+      <a class="brand" href="#">
+        <div class="logo">G</div>
+        <div>
+          <div style="font-weight:800">GearHead Parts</div>
+          <div class="small">Car parts & accessories</div>
+        </div>
+      </a>
+
+      <nav aria-label="Main navigation">
+        <a href="#products">Shop</a>
+        <a href="#about">About</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </header>
+
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero-left">
+        <h1 id="hero-title">Quality car parts. Fast shipping. Fair prices.</h1>
+        <p>Brakes, filters, belts, lights, and performance parts — sourced from trusted suppliers. Free local pickup and easy returns.</p>
+        <div style="display:flex;gap:10px">
+          <a href="#products" class="cta">Shop parts</a>
+          <a href="#contact" class="secondary" style="text-decoration:none; display:inline-flex; align-items:center; padding:10px 12px; border-radius:8px;">Contact us</a>
+        </div>
+      </div>
+      <div class="hero-right">
+        <img src="https://via.placeholder.com/300x180?text=Car+Parts" alt="Car parts hero image" />
+      </div>
+    </section>
+
+    <div class="grid">
+      <!-- PRODUCTS COLUMN -->
+      <div>
+        <h2 id="products">Featured parts</h2>
+        <p class="small">Hand-picked, ready to ship.</p>
+
+        <div class="products" id="productGrid" aria-live="polite">
+          <!-- Product cards inserted by JS -->
+        </div>
+
+        <section id="about" style="margin-top:20px">
+          <h3>About GearHead Parts</h3>
+          <p class="muted">We supply OEM and aftermarket parts for daily drivers and weekend projects. Founded by mechanics — we test everything before listing it.</p>
+        </section>
+
+        <section id="faq" style="margin-top:18px">
+          <h3>FAQ</h3>
+          <p class="small"><strong>Shipping:</strong> Orders dispatch within 1–2 business days. Local pickup available.</p>
+          <p class="small"><strong>Returns:</strong> 30-day returns on unused parts.</p>
+        </section>
+
+      </div>
+
+      <!-- SIDEBAR / CART -->
+      <aside class="sidebar" aria-labelledby="cartHeading">
+        <h3 id="cartHeading">Your cart</h3>
+        <div id="cartItems" style="min-height:40px">
+          <div class="small muted">No items in cart</div>
+        </div>
+
+        <div style="margin-top:12px">
+          <div class="flex" style="justify-content:space-between">
+            <div class="small">Subtotal</div>
+            <div id="subtotal" style="font-weight:800">$0.00</div>
+          </div>
+          <div style="margin-top:10px">
+            <button class="btn" id="checkoutBtn">Proceed to checkout</button>
+          </div>
+          <div style="margin-top:8px">
+            <button class="secondary" id="clearCartBtn">Clear cart</button>
+          </div>
+        </div>
+
+        <hr style="margin:12px 0; border:none; border-top:1px solid #eef1f8">
+        <div class="small">Contact: <a href="mailto:hello@gearheadparts.example">hello@gearheadparts.example</a></div>
+      </aside>
+    </div>
+
+    <footer>
+      © <span id="year"></span> GearHead Parts — Shipping Australia-wide. <span class="small">Terms & returns apply.</span>
+    </footer>
+  </div>
+
+  <!-- product modal -->
+  <div class="modal" id="modal" role="dialog" aria-modal="true" aria-hidden="true">
+    <div class="modal-card" role="document">
+      <div id="modalImageWrap"><img src="" alt="" id="modalImage"></div>
+      <div class="modal-right">
+        <div style="display:flex; justify-content:space-between; align-items:start">
+          <div>
+            <h3 id="modalTitle">Product title</h3>
+            <div class="muted" id="modalSku">SKU: -</div>
+          </div>
+          <button class="close" id="closeModal" aria-label="Close">✕</button>
+        </div>
+
+        <p id="modalDesc" class="small" style="margin-top:12px">Product description</p>
+
+        <div style="margin-top:18px; display:flex; gap:10px; align-items:center">
+          <div style="font-size:20px; font-weight:800;" id="modalPrice">$0.00</div>
+          <div class="muted">Availability: <span id="modalStock">In stock</span></div>
+        </div>
+
+        <div style="margin-top:16px; display:flex; gap:10px;">
+          <input type="number" id="modalQty" value="1" min="1" style="width:72px; padding:8px; border-radius:8px; border:1px solid #e6eefc">
+          <button class="btn" id="modalAdd">Add to cart</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- scripts -->
+  <script>
+    // Sample product data — replace with your real inventory or render server-side
+    const products = [
+      {
+        id: "brake-pad-01",
+        title: "Premium Brake Pads (Front)",
+        price: 79.00,
+        sku: "BP-FR-001",
+        img: "https://via.placeholder.com/600x400?text=Brake+Pads",
+        description: "High-friction ceramic brake pads for consistent stopping power and reduced dust. Fits many popular models.",
+        stock: 24
+      },
+      {
+        id: "oil-filter-02",
+        title: "High-Flow Oil Filter",
+        price: 18.50,
+        sku: "OF-HT-205",
+        img: "https://via.placeholder.com/600x400?text=Oil+Filter",
+        description: "Premium spin-on oil filter; high filtration efficiency and long service life.",
+        stock: 120
+      },
+      {
+        id: "air-filter-03",
+        title: "Performance Air Filter",
+        price: 46.99,
+        sku: "AF-PR-303",
+        img: "https://via.placeholder.com/600x400?text=Air+Filter",
+        description: "Washable performance air filter to improve airflow and throttle response.",
+        stock: 48
+      },
+      {
+        id: "headlight-bulb-04",
+        title: "LED Headlight Bulb (H7)",
+        price: 59.00,
+        sku: "HB-H7-LED",
+        img: "https://via.placeholder.com/600x400?text=Headlight+Bulb",
+        description: "Bright LED replacement bulb — plug & play, long lifespan.",
+        stock: 76
+      },
+      {
+        id: "serpentine-belt-05",
+        title: "Serpentine Drive Belt",
+        price: 39.00,
+        sku: "SB-XL-550",
+        img: "https://via.placeholder.com/600x400?text=Serpentine+Belt",
+        description: "Durable belt built for long life and low stretch. Check fitment for your model.",
+        stock: 32
+      },
+      {
+        id: "spark-plug-06",
+        title: "Iridium Spark Plug (Pack 4)",
+        price: 49.00,
+        sku: "SP-IR-4",
+        img: "https://via.placeholder.com/600x400?text=Spark+Plugs",
+        description: "Long-life iridium tips that improve starting and fuel burn.",
+        stock: 200
+      }
+    ];
+
+    // Cart state
+    let cart = {};
+
+    // Utils
+    const format = n => n.toLocaleString('en-AU', {style:'currency', currency:'AUD'});
+
+    // Render product grid
+    const productGrid = document.getElementById('productGrid');
+    function renderProducts(){
+      productGrid.innerHTML = '';
+      products.forEach(p => {
+        const card = document.createElement('article');
+        card.className = 'card';
+        card.setAttribute('tabindex', '0');
+        card.innerHTML = `
+          <img src="${p.img}" alt="${p.title}">
+          <div style="display:flex; justify-content:space-between; align-items:center">
+            <h3>${p.title}</h3>
+            <div class="price">${format(p.price)}</div>
+          </div>
+          <div class="muted small">SKU: ${p.sku}</div>
+          <div style="display:flex; gap:8px; margin-top:8px">
+            <button class="secondary" data-id="${p.id}" onclick="openProduct('${p.id}')">View</button>
+            <button class="btn" style="flex:1" onclick="addToCart('${p.id}',1)">Add to cart</button>
+          </div>
+        `;
+        productGrid.appendChild(card);
+      });
+    }
+
+    // Modal controls
+    const modal = document.getElementById('modal');
+    const modalImage = document.getElementById('modalImage');
+    const modalTitle = document.getElementById('modalTitle');
+    const modalDesc = document.getElementById('modalDesc');
+    const modalPrice = document.getElementById('modalPrice');
+    const modalStock = document.getElementById('modalStock');
+    const modalSku = document.getElementById('modalSku');
+    const modalQty = document.getElementById('modalQty');
+    let activeProduct = null;
+
+    function openProduct(id){
+      const p = products.find(x=>x.id===id);
+      if(!p) return;
+      activeProduct = p;
+      modalImage.src = p.img;
+      modalImage.alt = p.title;
+      modalTitle.textContent = p.title;
+      modalDesc.textContent = p.description;
+      modalPrice.textContent = format(p.price);
+      modalStock.textContent = p.stock>0 ? 'In stock' : 'Out of stock';
+      modalSku.textContent = 'SKU: ' + p.sku;
+      modalQty.value = 1;
+      modal.classList.add('open');
+      modal.setAttribute('aria-hidden','false');
+    }
+    document.getElementById('closeModal').addEventListener('click', () => {
+      modal.classList.remove('open');
+      modal.setAttribute('aria-hidden','true');
+    });
+
+    // Cart functions
+    const cartItemsEl = document.getElementById('cartItems');
+    const subtotalEl = document.getElementById('subtotal');
+
+    function saveCart(){ localStorage.setItem('gh_cart', JSON.stringify(cart)); }
+    function loadCart(){ try{ cart = JSON.parse(localStorage.getItem('gh_cart')) || {}; }catch(e){ cart={}; } }
+
+    function renderCart(){
+      cartItemsEl.innerHTML = '';
+      const ids = Object.keys(cart);
+      if(ids.length===0){
+        cartItemsEl.innerHTML = '<div class="small muted">No items in cart</div>';
+        subtotalEl.textContent = format(0);
+        return;
+      }
+      let subtotal = 0;
+      ids.forEach(id=>{
+        const qty = cart[id];
+        const p = products.find(x=>x.id===id);
+        if(!p) return;
+        subtotal += p.price * qty;
+        const row = document.createElement('div');
+        row.className = 'cart-item';
+        row.innerHTML = `
+          <img src="${p.img}" alt="${p.title}">
+          <div style="flex:1">
+            <div style="font-weight:700">${p.title}</div>
+            <div class="small muted">Qty: <span class="qty">${qty}</span></div>
+            <div class="small muted">${format(p.price)} each</div>
+          </div>
+          <div style="text-align:right; min-width:70px">
+            <div style="font-weight:800">${format(p.price * qty)}</div>
+            <div style="margin-top:6px; display:flex; gap:6px; justify-content:flex-end">
+              <button class="secondary" onclick="changeQty('${id}',${qty-1})">−</button>
+              <button class="secondary" onclick="changeQty('${id}',${qty+1})">+</button>
+            </div>
+          </div>
+        `;
+        cartItemsEl.appendChild(row);
+      });
+      subtotalEl.textContent = format(subtotal);
+      saveCart();
+    }
+
+    function addToCart(id, qty=1){
+      if(!cart[id]) cart[id] = 0;
+      cart[id] += qty;
+      if(cart[id] < 1) delete cart[id];
+      renderCart();
+      // Visual confirmation
+      const btn = document.querySelector(`[onclick="addToCart('${id}',1)"]`);
+      if(btn){
+        btn.textContent = 'Added ✓';
+        setTimeout(()=>btn.textContent = 'Add to cart',900);
+      }
+    }
+
+    function changeQty(id, newQty){
+      if(newQty < 1){
+        delete cart[id];
+      } else {
+        cart[id] = newQty;
+      }
+      renderCart();
+    }
+
+    // Modal add
+    document.getElementById('modalAdd').addEventListener('click', ()=>{
+      if(!activeProduct) return;
+      const q = parseInt(modalQty.value) || 1;
+      addToCart(activeProduct.id, q);
+      modal.classList.remove('open');
+      modal.setAttribute('aria-hidden','true');
+    });
+
+    // Checkout (placeholder)
+    document.getElementById('checkoutBtn').addEventListener('click', ()=>{
+      const ids = Object.keys(cart);
+      if(ids.length===0){ alert('Your cart is empty'); return; }
+      // In production: redirect to real checkout (Shopify/Stripe/PayPal)
+      let summary = 'Order summary:\\n';
+      let total = 0;
+      ids.forEach(id => {
+        const p = products.find(x=>x.id===id);
+        const q = cart[id];
+        summary += `${p.title} x${q} — ${format(p.price * q)}\\n`;
+        total += p.price * q;
+      });
+      summary += `\\nTotal: ${format(total)}\\n\\nThis is a demo checkout. Replace with Stripe/Shopify checkout.`;
+      alert(summary);
+    });
+
+    // Clear cart
+    document.getElementById('clearCartBtn').addEventListener('click', ()=>{
+      if(confirm('Clear your cart?')){ cart = {}; renderCart(); saveCart(); }
+    });
+
+    // Persist + init
+    document.getElementById('year').textContent = new Date().getFullYear();
+    loadCart();
+    renderProducts();
+    renderCart();
+
+    // Expose a few functions for inline buttons
+    window.addToCart = addToCart;
+    window.openProduct = openProduct;
+    window.changeQty = changeQty;
+  </script>
+</body>
+</html>
